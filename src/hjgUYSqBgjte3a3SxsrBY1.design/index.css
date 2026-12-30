@@ -1,0 +1,61 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@theme {
+  --font-sans: 'Open Sans', system-ui, sans-serif;
+  --font-serif: 'Crimson Text', Georgia, serif;
+  --color-navy: #003a5d;
+  --color-mist: #c8d5dd;
+  --color-paper: #f9f9f9;
+  --color-band: #f7f7f7;
+  --color-gold: #be9613;
+  --color-ink: #231f20;
+  --color-navy-deep: #002f4c;
+  --color-navy-muted: #798f91;
+  --color-leaf: #7ea15b;
+  --color-tint-blue: #e9eff1;
+  --color-tint-green: #eaf0e4;
+  --color-tint-gold: #f2e4c7;
+  --color-card-hover: #f3f8fa;
+  --color-card-line: #cfcfcf;
+  --color-danger: #a3261b;
+  --font-login: Arial, Helvetica, sans-serif;
+  --color-login-panel: #d5dcd1;
+  --color-login-field: #8a9199;
+  --color-login-line: #005a90;
+  --color-login-footer: #ecebda;
+  --color-login-link: #44697d;
+  --color-login-divider: #acdcf4;
+  --color-employer-panel: #5b646d;
+  --color-employer-footer: #535e68;
+  --color-employer-link: #d0d5da;
+  --color-employer-rule: #9aa2aa;
+  --color-employer-error: #ffd2cc;
+}
+
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 73px;
+  }
+}
+
+/* Drives the ring on the pause button; the slide advances when it completes. */
+@keyframes slide-progress {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
