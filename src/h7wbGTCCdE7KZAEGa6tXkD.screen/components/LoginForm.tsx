@@ -11,5 +11,6 @@ type Errors = Partial<Record<FieldName, string>>
 const EMPTY: Errors = {
   'user-id': 'Enter your user ID.',
   email: 'Enter your email address.',
-  password: 'Enter your
+  password: 'Enter your password.',
+}
 
