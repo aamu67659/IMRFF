@@ -2,7 +2,7 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "RAILPACK",
-    "buildCommand": "nvm install 22 && nvm use 22 && npm ci && npm run build"
+    "buildCommand": "npm ci && npm run build"
   },
   "deploy": {
     "startCommand": "npm start"
