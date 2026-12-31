@@ -1,1 +1,10 @@
-{"$schema":"https://railway.com/railway.schema.json","build":{"builder":"NIXPACKS"},"deploy":{"startCommand":"npm run preview -- --host 0.0.0.0 --port $PORT","restartPolicyType":"ON_FAILURE","restartPolicyMaxRetries":10}}
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "nvm install 22 && nvm use 22 && npm ci && npm run build"
+  },
+  "deploy": {
+    "startCommand": "npm start"
+  }
+}
